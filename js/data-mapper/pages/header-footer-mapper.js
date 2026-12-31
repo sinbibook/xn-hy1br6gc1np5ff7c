@@ -155,8 +155,12 @@
   };
 
   // MAPPER: property.ybsId → [data-ybs-button] (없으면 감싸는 영역째 숨김)
+  //                        → [data-ybs-badge] 예약하기 「특가」 배지 (B·D·J·L 과 같은 운영 규칙: YBS 가 켜진 숙소만)
   HeaderFooterMapper.prototype.mapYbs = function () {
     var ybsId = this.getProperty().ybsId;
+    document.querySelectorAll('[data-ybs-badge]').forEach(function (el) {
+      el.style.display = ybsId ? '' : 'none';
+    });
     document.querySelectorAll('[data-ybs-button]').forEach(function (el) {
       var host = el.closest('[data-ybs-wrap]') || el;
       if (!ybsId) {
